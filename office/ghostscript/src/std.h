@@ -125,7 +125,7 @@ typedef ulong bits32;
 
 #define dputc(chr) dprintf1("%c", chr)
 #define dputs(str) dprintf1("%s", str)
-#define dprintf(str)\
+#define gs_dprintf(str)\
   fprintf(dstderr, str)
 #define dprintf1(str,arg1)\
   fprintf(dstderr, str, arg1)
