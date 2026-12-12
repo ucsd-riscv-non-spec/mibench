@@ -75,7 +75,7 @@ int hash (s, hashtblsize)
     register ichar_t *	s;
     register int	hashtblsize;
     {
-    register long	h = 0;
+    register unsigned int	h = 0;
     register int	i;
 
 #ifdef ICHAR_IS_CHAR
