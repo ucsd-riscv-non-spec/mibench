@@ -52,6 +52,17 @@ extern int errno;
 #include "exitpgp.h"
 #include "charset.h"
 #include "system.h"
+#include <sys/syscall.h>
+#ifndef SYS_renameat
+/* RISC-V Linux renameat; renameat2 is unavailable in this gem5 build. */
+#define SYS_renameat 38
+#endif
+
+int pgp_rename(const char *old_path, const char *new_path)
+{
+    return syscall(SYS_renameat, AT_FDCWD, old_path, AT_FDCWD, new_path);
+}
+
 #if defined(MSDOS) || defined(OS2) || defined (WIN32)
 #include <io.h>
 #include <fcntl.h>
@@ -874,7 +885,7 @@ int make_canonical(char *srcFile, char *destFile)
 }				/* make_canonical */
 
 /*
- * Like rename() but will try to copy the file if the rename fails.
+ * Like pgp_rename() but will try to copy the file if the rename fails.
  * This is because under OS's with multiple physical volumes if the
  * source and destination are on different volumes the rename will fail
  */
@@ -892,9 +903,9 @@ int rename2(char *srcFile, char *destFile)
 if (copy)
 #else
 #if defined(VMS) || defined(C370)
-    if (rename(srcFile, destFile) != 0)
+    if (pgp_rename(srcFile, destFile) != 0)
 #else
-    if (rename(srcFile, destFile) == -1)
+    if (pgp_rename(srcFile, destFile) == -1)
 #endif
 #endif
     {
@@ -1377,9 +1388,9 @@ int savetempbak(char *tmpname, char *destname)
 	    force_extension(bakpath, BAK_EXTENSION);
 	    remove(bakpath);
 #if defined(VMS) || defined(C370)
-	    if (rename(destname, bakpath) != 0)
+	    if (pgp_rename(destname, bakpath) != 0)
 #else
-	    if (rename(destname, bakpath) == -1)
+	    if (pgp_rename(destname, bakpath) == -1)
 #endif
 		return -1;
 #ifdef MACTC5

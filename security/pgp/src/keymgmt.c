@@ -1751,7 +1751,7 @@ int backup_rename(char *scratchfile, char *destfile)
 	    strcpy(bakfile, destfile);
 	    force_extension(bakfile, BAK_EXTENSION);
 	    remove(bakfile);
-	    rename(destfile, bakfile);
+	    pgp_rename(destfile, bakfile);
 	}
     }
     return rename2(scratchfile, destfile);

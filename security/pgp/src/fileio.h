@@ -122,6 +122,7 @@ int make_canonical(char *srcFile, char *destFile);
 /* Like rename() but will try to copy the file if the rename fails. This is
    because under OS's with multiple physical volumes if the source and
    destination are on different volumes the rename will fail */
+int pgp_rename(const char *old_path, const char *new_path);
 int rename2(char *srcFile, char *destFile);
 
 /* Read the data from stdin to the phantom input file */

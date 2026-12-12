@@ -3272,7 +3272,13 @@ extern int	  strcollcmp(char *a, char *b);
 #define		  StringFPuts(a, b)	fputs( (char *) (a), (b) )
 #define		  StringFGets(a, b, c)	fgets( (char *) (a), (b), (c) )
 #define		  StringRemove(a)	remove((char *)(a))
-#define		  StringRename(a, b)	rename((char *)(a),(char *)(b))
+#include <fcntl.h>
+#include <sys/syscall.h>
+#include <unistd.h>
+#ifndef SYS_renameat
+#define SYS_renameat 38
+#endif
+#define		  StringRename(a, b)	syscall(SYS_renameat, AT_FDCWD, (char *)(a), AT_FDCWD, (char *)(b))
 extern	BOOLEAN	  StringBeginsWith(FULL_CHAR *str, FULL_CHAR *pattern);
 extern	BOOLEAN	  StringEndsWith(FULL_CHAR *str, FULL_CHAR *pattern);
 extern	BOOLEAN	  StringContains(FULL_CHAR *str, FULL_CHAR *pattern);
