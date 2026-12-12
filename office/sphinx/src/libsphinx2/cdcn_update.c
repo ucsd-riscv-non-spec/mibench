@@ -48,6 +48,19 @@
 #include <stdlib.h>
 #include <math.h>
 #include "cdcn.h"
+static float
+initialize (float data[][NUM_COEFF+1],	/* The observation cepstrum vectors */
+	    int	num_frames,		/* Number of frames in utterance */
+	    float *noise,		/* Cepstrum vector for the noise */
+	    float tilt[],
+	    float speech_threshold,	/* Threshold for speech and noise */
+	    float codebook[][NUM_COEFF+1],
+	    float *prob,
+	    float var[][NUM_COEFF+1],
+	    int ncodes);
+static void correction(float *, float *, float *, float *, int);
+static float max_q (float *, float *, float *, float *, float *, float *, int, float *, int);
+
 
 /*************************************************************************
  *
@@ -69,11 +82,9 @@ cdcn_update (float *z,		/* The observed cepstrum vectors */
     float	*noise, *tilt, *codebook, *prob, *variance, *corrbook;
     int 	num_codes;
     /* Multidimensional arrays, gar gar gar */
-    static float initialize (float *, int, float *, float *, float,
-			     float *, float *, float *, int);
-    static void correction(float *, float *, float *, float *, int);
-    static float max_q (float *, float *, float *, float *, float *,
-			float *, int, float *, int);
+
+
+
 
     /*
      * If error, dont bother

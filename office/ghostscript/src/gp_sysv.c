@@ -22,6 +22,7 @@
 /* This file contains a couple of standard Unix library procedures */
 /* that a few System V platforms don't provide. */
 /* Note that this file is NOT used for SVR4 platforms. */
+#include <time.h>
 #include <errno.h>
 #include "stdio_.h"
 #include "time_.h"

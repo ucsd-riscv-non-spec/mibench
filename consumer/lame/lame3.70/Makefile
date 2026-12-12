@@ -37,8 +37,8 @@ CPP_OPTS = -DHAVEMPGLIB -DLAMEPARSE
 # Requires ncurses, but libtermcap also works.  
 # If you have any trouble, just dont define these
 ##########################################################################
-#BRHIST_SWITCH = -DBRHIST
-#LIBTERMCAP = -lncurses
+#BRHIST_SWITCH =
+#LIBTERMCAP =
 #LIBTERMCAP = -ltermcap
 
 

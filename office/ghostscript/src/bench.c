@@ -19,6 +19,7 @@
 
 /* bench.c */
 /* Simple hardware benchmarking suite (C and PostScript) */
+#include <time.h>
 #include <stdio.h>
 #include <stdlib.h>
 

@@ -18,6 +18,7 @@
 
 /* gdevpdf.c */
 /* PDF-writing driver */
+#include <time.h>
 #include "math_.h"
 #include "string_.h"
 #include "time_.h"

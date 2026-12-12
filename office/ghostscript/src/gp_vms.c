@@ -18,6 +18,7 @@
 
 /* gp_vms.c */
 /* VAX/VMS specific routines for Ghostscript */
+#include <time.h>
 #include "string_.h"
 #include "gx.h"
 #include "gp.h"

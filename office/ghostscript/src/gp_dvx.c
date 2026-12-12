@@ -18,6 +18,7 @@
 
 /* gp_dvx.c */
 /* Desqview/X-specific routines for Ghostscript */
+#include <time.h>
 #include "string_.h"
 #include "gx.h"
 #include "gsexit.h"

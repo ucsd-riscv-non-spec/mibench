@@ -18,6 +18,7 @@
 
 /* gp_unix.c */
 /* Unix-specific routines for Ghostscript */
+#include <time.h>
 #include "string_.h"
 #include "time_.h"
 #include "gx.h"

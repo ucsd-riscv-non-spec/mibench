@@ -18,6 +18,7 @@
 
 /* gdevps.c */
 /* PostScript-writing driver */
+#include <time.h>
 #include "math_.h"
 #include "time_.h"
 #include "gx.h"

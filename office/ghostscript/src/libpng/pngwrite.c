@@ -9,6 +9,7 @@
 
 /* get internal access to png.h */
 #define PNG_INTERNAL
+#include <time.h>
 #include "png.h"
 
 /* Writes all the png information.  This is the suggested way to use

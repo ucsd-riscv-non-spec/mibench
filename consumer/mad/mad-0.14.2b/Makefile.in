@@ -185,7 +185,7 @@ mad123_DEPENDENCIES =  @LIBOBJS@ libmad/libmad.la
 mad123_LDFLAGS = 
 madplay_OBJECTS =  version.o audio.o audio_cdda.o audio_aiff.o \
 audio_wave.o audio_snd.o audio_raw.o audio_null.o madplay.o resample.o \
-filter.o equalizer.o xing.o player.o getopt.o getopt1.o
+filter.o equalizer.o xing.o player.o 
 madplay_LDFLAGS = 
 SCRIPTS =  $(bin_SCRIPTS)
 

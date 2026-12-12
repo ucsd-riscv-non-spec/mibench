@@ -227,6 +227,7 @@ int main(int argc, char *argv[])
   sprintf(catname, "%s/%s/%s/LC_MESSAGES/errors.%s",
     lib, LOCALE_DIR, loc, loc);
   MsgCat = catopen(catname, 0);
+  if( MsgCat == (nl_catd) -1 )  MsgCat = (nl_catd) 0;
 #endif
 
   /* initialise various modules, add current directory to search paths */
@@ -851,7 +852,7 @@ int main(int argc, char *argv[])
   ifdebug(DET, D, EnvDebug());
 
 #if LOCALE_ON
-  catclose(MsgCat);
+  if( MsgCat )  catclose(MsgCat);
 #endif
 
   exit(0);

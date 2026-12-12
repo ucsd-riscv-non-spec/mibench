@@ -19,6 +19,7 @@
 /* gp_win32.c */
 /* Common platform-specific routines for MS-Windows WIN32 */
 /* hacked from gp_msdos.c by Russell Lang */
+#include <time.h>
 #include "stdio_.h"
 #include "string_.h"		/* for strerror */
 #include "dos_.h"

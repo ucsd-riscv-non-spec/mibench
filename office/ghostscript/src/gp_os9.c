@@ -18,6 +18,7 @@
 
 /* gp_os9.c */
 /* OSK-specific routines for Ghostscript */
+#include <time.h>
 #include "string_.h"
 #include "gx.h"
 #include "gp.h"

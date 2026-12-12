@@ -18,6 +18,7 @@
 
 /* zdevcal.c */
 /* %Calendar% IODevice */
+#include <time.h>
 #include "time_.h"
 #include "ghost.h"
 #include "gxiodev.h"

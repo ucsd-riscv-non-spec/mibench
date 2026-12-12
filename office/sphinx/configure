@@ -1646,6 +1646,10 @@ fi
 
 if test "x$ad_files" = "x"; then
 	case $host in
+		riscv64*-*-linux*)
+			ad_files="ad_base.lo"
+			ad_backend="AD_BACKEND_NONE"
+			;;
 		*-*-linux*)
 			ad_files="ad_oss.lo"
 			ad_backend="AD_BACKEND_OSS"

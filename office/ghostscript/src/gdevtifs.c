@@ -18,6 +18,7 @@
 
 /* gdevtifs.c */
 /* TIFF-writing substructure */
+#include <time.h>
 #include "stdio_.h"
 #include "time_.h"
 #include "gstypes.h"

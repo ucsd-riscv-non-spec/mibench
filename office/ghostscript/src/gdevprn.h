@@ -111,7 +111,7 @@ typedef struct gx_printer_device_procs_s {
 /* This must be preceded by gx_device_common. */
 /* Printer devices are actually a union of a memory device */
 /* and a clist device, plus some additional state. */
-#define prn_fname_sizeof 80
+#define prn_fname_sizeof 4096
 typedef struct gdev_prn_space_params_s {
 	long MaxBitmap;			/* max size of non-buffered bitmap */
 	long BufferSpace;		/* space to use for buffer */

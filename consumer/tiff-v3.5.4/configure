@@ -481,7 +481,7 @@ isGNU()
 # NB: use ANSI C prototype to weed out non-ANSI compilers.
 #
 cat>dummy.c<<EOF
-main(int argc, char* argv) { exit(0); }
+int main(int argc, char **argv) { return 0; }
 EOF
 
 checkCompiler()
@@ -972,7 +972,7 @@ BuildPortDotH()
     echo "#define HOST_FILLORDER FILLORDER_${FILLORDER}"
     CPU=`echo $TARGET | sed 's/-.*//'`
     Note "... using $FILLORDER bit order for your $CPU cpu"
-	echo "#define HOST_BIGENDIAN	1"
+	echo "#define HOST_BIGENDIAN 0"
 	Note "... using big-endian byte order for your $CPU cpu"
 
 #    CheckForMMAP && {

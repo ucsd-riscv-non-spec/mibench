@@ -224,7 +224,6 @@ ALPHA	= @ALPHAFILE@
 VERSION	= @VERSIONFILE@
 
 version.h: ${VERSION} ${ALPHA} ${SRCDIR}/mkversion.c
-	${CC} -o mkversion ${CFLAGS} ${SRCDIR}/mkversion.c
 #	rm -f version.h; sim-fast ./mkversion -v ${VERSION} -a ${ALPHA} version.h
 	rm -f version.h; ./mkversion -v ${VERSION} -a ${ALPHA} version.h
 tif_version.o: version.h
@@ -235,7 +234,6 @@ tif_version.o: version.h
 # make these rules have to be manually carried out.
 #
 tif_fax3sm.c: ${SRCDIR}/mkg3states.c ${SRCDIR}/tif_fax3.h
-	${CC} -o mkg3states ${CFLAGS} ${SRCDIR}/mkg3states.c
 #	rm -f tif_fax3sm.c; sim-fast ./mkg3states -c const tif_fax3sm.c
 	rm -f tif_fax3sm.c; ./mkg3states -c const tif_fax3sm.c
 
